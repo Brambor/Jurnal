@@ -126,8 +126,11 @@ def list_headers(request):
 def entry(request, **kwargs):
 	template = loader.get_template('single_entry.html')
 
-	context = {"entry": pass_context_of_entry(
-		models.Entry.objects.get(pk=kwargs.get("pk"))),
+	e = models.Entry.objects.get(pk=kwargs.get("pk"))
+	# next:
+	# previous:
+
+	context = {"entry": pass_context_of_entry(e),
 		"single_entry": True}
 
 	return HttpResponse(template.render(context, request))
@@ -157,6 +160,10 @@ def add_read_at(request, **kwargs):
 	}
 
 	return HttpResponse(template.render(context, request))
+
+def add_read_at_by(request, **kwargs):
+	print("read_at:", kwargs.get("read_at_pk"))
+	print("user:", kwargs.get("user_pk"))
 
 def change_pks(request):
 	template = loader.get_template('change_pks.html')
@@ -669,7 +676,11 @@ def get_all_entries(request):
 	t1 = (int)(time.time()*1000)
 	print("\tfirst read at", t1-t0, "ms")
 	context = {
-		"entries": tuple(pass_context_of_entry(e) for e in models.Entry.objects.order_by("-day")),
+		"entries": tuple(pass_context_of_entry(e) for e in models.Entry.objects
+			#.prefetch_related("done")
+			#.prefetch_related("tags")
+			#.prefetch_related("images")
+			.order_by("-day")),
 		"last_read": l.entry.pk if l else l,
 	}
 	t2 = (int)(time.time()*1000)

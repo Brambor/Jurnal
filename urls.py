@@ -25,6 +25,7 @@ urlpatterns = [
 	path('admin/', admin.site.urls),
     path('', views.index),
     path('readAt/<int:pk>', views.add_read_at),
+    path('readAtBy/<int:read_at_pk>/<int:user_pk>', views.add_read_at_by),
     path('all', views.get_all_entries),
     path('list', views.list_headers),
     path('entry/<int:pk>', views.entry),
