@@ -9,6 +9,7 @@ from .models import Done, Entry, Image, Person, ReadAt, Tag
 
 class ResizableTextarea(Textarea):
 	class Media:
+		js = ["prevent_unload.js"]
 		css = {
 			'all': ('admin_style.css',)
 		}

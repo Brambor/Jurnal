@@ -2,6 +2,8 @@ textarea {
 	field-sizing: content;
 	min-width: 100px;
 	max-width: 900px;
+	/* Overwrite for phones */
+	max-height: initial !important;
 }
 
 .vTextField {
