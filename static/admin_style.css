@@ -1,0 +1,12 @@
+textarea {
+	field-sizing: content;
+	min-width: 100px;
+	max-width: 900px;
+}
+
+.vTextField {
+	field-sizing: content;
+	min-width: 150px;
+	max-width: 900px;
+	width:initial !important;
+}
