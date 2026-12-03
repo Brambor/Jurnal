@@ -18,6 +18,7 @@ from difflib import HtmlDiff
 import json
 import os
 import requests
+import time
 
 
 def greetings(request, **kwargs):
@@ -662,13 +663,23 @@ def sync_update_model(new_data, pk_mapping, model):
 def get_all_entries(request):
 	template = loader.get_template('all_entries.html')
 
+	t0 = (int)(time.time()*1000)
+	print("Time in ms:")
 	l = models.ReadAt.objects.order_by("-date").first()
+	t1 = (int)(time.time()*1000)
+	print("\tfirst read at", t1-t0, "ms")
 	context = {
 		"entries": tuple(pass_context_of_entry(e) for e in models.Entry.objects.order_by("-day")),
 		"last_read": l.entry.pk if l else l,
 	}
+	t2 = (int)(time.time()*1000)
+	print("\tcontext of entries", t2-t1, "ms")
 
-	return HttpResponse(template.render(context, request))
+	x = HttpResponse(template.render(context, request))
+	t3 = (int)(time.time()*1000)
+	print("\tHttpResponse", t3-t2, "ms")
+
+	return x
 
 class GraphView(TemplateView):
 
